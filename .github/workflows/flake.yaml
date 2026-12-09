@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '0 0 * * *' # runs daily at midnight
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   lockfile:
     name: Update flake.lock
@@ -15,20 +19,40 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
-          nix_path: nixpkgs=channel:nixos-unstable
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: cachix/cachix-action@v17
-        with:
-          name: nickhu
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
       - name: Update flake.lock
         id: update
-        uses: DeterminateSystems/update-flake-lock@v29
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          nix flake update --commit-lock-file \
+            --option commit-lockfile-summary 'flake.lock: Update'
+          delimiter="EOF_$(openssl rand -hex 16)"
+          {
+            echo "body<<$delimiter"
+            git log --format=%b "origin/${GITHUB_REF_NAME}..HEAD"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+      # Uses a PAT so that the PR triggers the nixvim workflow (the required
+      # "Check config" status); PRs opened with GITHUB_TOKEN do not run CI.
+      - name: Create or update pull request
+        id: cpr
+        uses: peter-evans/create-pull-request@v8
         with:
-          pr-labels: |
-            dependencies
           token: ${{ secrets.GH_TOKEN_FOR_UPDATES }}
-      - name: Auto-merge update
-        run: gh pr merge --auto --squash ${{ steps.update.outputs.pull-request-number }}
+          branch: update_flake_lock_action
+          delete-branch: true
+          title: 'flake.lock: Update'
+          labels: dependencies
+          body: |
+            ${{ steps.update.outputs.body }}
+
+            Automated update by the `Update flake.lock` workflow.
+      # Only when a PR exists: with no input changes there is nothing to merge
+      # (previously `gh pr merge` ran with an empty PR number and failed).
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        run: gh pr merge --auto --squash "$PR_NUMBER"
         env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -5,6 +5,10 @@ on:
     branches:
       - master
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   NIXPKGS_ALLOW_UNFREE: "1"
@@ -13,36 +17,45 @@ jobs:
   build:
     name: Build and cache
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - name: Maximize build space
         run: |
           sudo rm -rf /usr/share/dotnet
           sudo rm -rf /usr/local/lib/android
           sudo rm -rf /opt/ghc
+      - name: Checkout repository
+        uses: actions/checkout@v7
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
             max-jobs = 4
+      # Pushes everything built in this job to nickhu.cachix.org when
+      # CACHIX_AUTH_TOKEN is available (not on fork or Dependabot PRs).
       - name: Install Cachix
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: nickhu
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - name: Build nixvim
-        run: |
-          nix build --impure -L github:NickHu/nixvim-flake?rev=${{ github.sha }}
+        run: nix build --impure -L .#default
   test:
     name: Check config
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
       - name: Install Nix
         uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install Cachix
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: nickhu
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - name: Check nixvim
-        run: |
-          nix flake check --impure -L github:NickHu/nixvim-flake?rev=${{ github.sha }}
+        run: nix flake check --impure -L
