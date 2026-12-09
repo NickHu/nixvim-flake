@@ -128,10 +128,12 @@ local function over_range(convert)
 end
 
 vim.api.nvim_create_user_command('Tex2Unicode', over_range(to_unicode), {
+  bar = true,
   range = '%',
   desc = 'LaTeX commands → Unicode',
 })
 vim.api.nvim_create_user_command('Unicode2Tex', over_range(to_tex), {
+  bar = true,
   range = '%',
   desc = 'Unicode → LaTeX commands',
 })
@@ -143,6 +145,6 @@ vim.api.nvim_create_user_command('TexUnicodeToggle', function()
     vim.b.texunicode = not vim.b.texunicode
   end
   vim.notify('texunicode: expansion ' .. (vim.b.texunicode and 'on' or 'off'))
-end, { desc = 'Toggle LaTeX → Unicode expansion in this buffer' })
+end, { bar = true, desc = 'Toggle LaTeX → Unicode expansion in this buffer' })
 
 return M
