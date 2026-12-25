@@ -185,14 +185,6 @@
       };
       autoCmd = [
         {
-          event = "User";
-          group = "lualine_augroup";
-          pattern = "LspProgressStatusUpdated";
-          callback = lib.nixvim.mkRaw ''
-            require("lualine").refresh
-          '';
-        }
-        {
           event = "ModeChanged";
           pattern = "*";
           callback = lib.nixvim.mkRaw ''
@@ -207,23 +199,12 @@
           '';
         }
       ];
-      autoGroups = {
-        lualine_augroup = {
-          clear = true;
-        };
-      };
       extraPlugins =
         let
           stripNewlines = str: builtins.replaceStrings [ "\n" ] [ "" ] str;
         in
         with pkgs.vimPlugins;
         [
-          {
-            plugin = lsp-progress-nvim;
-            config = ''
-              lua require("lsp-progress").setup()
-            '';
-          }
           ltex_extra-nvim
           {
             plugin = nvim-scissors;
@@ -1151,7 +1132,7 @@
                   __unkeyed-1 = "filename";
                   path = 1;
                 }
-                (lib.nixvim.mkRaw "require('lsp-progress').progress")
+                "lsp_status"
               ];
             };
           };
