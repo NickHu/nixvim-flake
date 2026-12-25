@@ -272,13 +272,6 @@
             '';
           }
           vim-pandoc-syntax
-          vim-rhubarb
-          {
-            plugin = multicursor-nvim;
-            config = ''
-              lua require("multicursor-nvim").setup()
-            '';
-          }
           {
             plugin = treewalker-nvim;
           }
@@ -445,237 +438,6 @@
             "gJ" = "gM";
           }
         ++ [
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<C-Up>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').lineAddCursor(-1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<C-Down>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').lineAddCursor(1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<Up>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').lineSkipCursor(-1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<Down>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').lineSkipCursor(1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<C-k>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').matchAddCursor(1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<leader>k";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').matchSkipCursor(1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<C-S-k>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').matchAddCursor(-1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<leader>K";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').matchSkipCursor(-1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<Left>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').nextCursor";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<Right>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').prevCursor";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<leader>x";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').deleteCursor";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "n" ];
-            key = "<C-LeftMouse>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').handleMouse";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<C-q>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').toggleCursor";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<leader><C-q>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').duplicateCursors";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "n" ];
-            key = "<Esc>";
-            action = lib.nixvim.mkRaw ''
-              function()
-                if not require('multicursor-nvim').cursorsEnabled() then
-                  require('multicursor-nvim').enableCursors()
-                elseif require('multicursor-nvim').hasCursors() then
-                  require('multicursor-nvim').clearCursors()
-                else
-                  -- Default <esc> handler.
-                end
-              end
-            '';
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<leader>a";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').alignCursors";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "v" ];
-            key = "<C-s>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').splitCursors";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "v" ];
-            key = "H";
-            action = lib.nixvim.mkRaw "insertVisualH";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "v" ];
-            key = "A";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').appendVisual";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [
-              "n"
-              "v"
-            ];
-            key = "<C-m>";
-            action = lib.nixvim.mkRaw "require('multicursor-nvim').matchCursors";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "v" ];
-            key = "<leader><C-t>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').transposeCursors(1) end";
-            options = {
-              silent = true;
-            };
-          }
-          {
-            mode = [ "v" ];
-            key = "<leader><C-S-t>";
-            action = lib.nixvim.mkRaw "function() require('multicursor-nvim').transposeCursors(-1) end";
-            options = {
-              silent = true;
-            };
-          }
           {
             mode = [
               "n"
@@ -1262,6 +1024,7 @@
             };
         };
         rainbow-delimiters.enable = true;
+        rhubarb.enable = true;
         snacks = {
           enable = true;
           settings = {
@@ -1431,27 +1194,6 @@
         vim.g.loaded_netrwPlugin = 1
 
         local slow_format_filetypes = {}
-
-        local mc = require('multicursor-nvim')
-        local TERM_CODES = require('multicursor-nvim.term-codes')
-        -- patch https://github.com/jake-stewart/multicursor.nvim/blob/99d704ab32a7a07ffa198370b4b177a23dfce8ec/lua/multicursor-nvim/examples.lua#L344-L360 for colemak-dh
-        function insertVisualH()
-            local mode = vim.fn.mode()
-            mc.action(function(ctx)
-                ctx:forEachCursor(function(cursor)
-                    cursor:splitVisualLines()
-                end)
-                ctx:forEachCursor(function(cursor)
-                    cursor:feedkeys(
-                        (cursor:atVisualStart() and "" or "o")
-                            .. "<esc>"
-                            .. (mode == TERM_CODES.CTRL_V and "" or "^"),
-                        { keycodes = true }
-                    )
-                end)
-            end)
-            mc.feedkeys(mode == TERM_CODES.CTRL_V and "h" or "H", { remap = true })
-        end
       '';
       userCommands = {
         "LuaSnipEdit" = {
