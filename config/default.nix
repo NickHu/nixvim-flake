@@ -258,7 +258,6 @@
           }
           pest-vim
           vim-eunuch
-          vim-nix
           {
             plugin = vim-pandoc;
             config = ''
