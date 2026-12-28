@@ -48,6 +48,25 @@
                 '';
               }
             );
+            vim-matchup = prev'.vim-matchup.overrideAttrs (
+              finalAttrs: previousAttrs: {
+                # https://github.com/andymass/vim-matchup/issues/457
+                postPatch = (previousAttrs.postPatch or "") + ''
+                  substituteInPlace after/queries/vim/matchup.scm \
+                    --replace-fail elseif_statement elseif_clause \
+                    --replace-fail else_statement else_clause \
+                    --replace-fail '(return_statement' '((command' \
+                    --replace-fail '"return" @mid.function.1' \
+                      'name: (command_name) @mid.function.1) (#eq? @mid.function.1 "return")' \
+                    --replace-fail '(continue_statement' '((command' \
+                    --replace-fail '"continue" @mid.loop.1' \
+                      'name: (command_name) @mid.loop.1) (#eq? @mid.loop.1 "continue")' \
+                    --replace-fail '(break_statement' '((command' \
+                    --replace-fail '"break" @mid.loop.2' \
+                      'name: (command_name) @mid.loop.2) (#eq? @mid.loop.2 "break")'
+                '';
+              }
+            );
             texunicode =
               final.runCommandLocal "texunicode"
                 {
