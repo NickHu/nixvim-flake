@@ -67,6 +67,20 @@
                 '';
               }
             );
+            rainbow-delimiters-nvim = prev'.rainbow-delimiters-nvim.overrideAttrs (
+              finalAttrs: previousAttrs: {
+                # https://github.com/HiPhish/rainbow-delimiters.nvim/pull/229
+                # https://github.com/HiPhish/rainbow-delimiters.nvim/issues/224
+                postPatch = (previousAttrs.postPatch or "") + ''
+                  substituteInPlace queries/vim/rainbow-delimiters.scm \
+                    --replace-fail dictionnary dictionary \
+                    --replace-fail '(unary_operation' '(parenthesized_expression'
+                  sed -i '/^(binary_operation/,$d' queries/vim/rainbow-delimiters.scm
+                  substituteInPlace queries/c_sharp/rainbow-delimiters.scm \
+                    --replace-fail tuple_pattern parenthesized_variable_designation
+                '';
+              }
+            );
             texunicode =
               final.runCommandLocal "texunicode"
                 {
