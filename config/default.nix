@@ -1096,7 +1096,6 @@
               options = latexmkArgs;
             };
             fold_enabled = 1;
-            format_enabled = 1;
             view_method = "zathura_simple";
             view_use_temp_files = true;
             view_zathura_use_synctex = lib.nixvim.mkRaw ''
