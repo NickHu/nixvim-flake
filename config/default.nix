@@ -298,7 +298,14 @@
                   "%f"
                 ];
               };
-              forwardSearch.executable = "zathura";
+              forwardSearch = {
+                executable = "zathura";
+                args = [
+                  "--synctex-forward"
+                  "%l:1:%f"
+                  "%p"
+                ];
+              };
               chktex = {
                 onOpenAndSave = true;
                 onEdit = true;
