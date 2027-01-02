@@ -315,7 +315,6 @@
             };
             lspBuf = {
               "<M-]>" = "definition";
-              "<M-f>" = "format";
               "<M-l>" = "code_action";
               "<M-r>" = "rename";
               "<M-s>" = "signature_help";
@@ -411,6 +410,17 @@
             "gJ" = "gM";
           }
         ++ [
+          {
+            mode = [
+              "n"
+              "x"
+            ];
+            key = "<M-f>";
+            action = lib.nixvim.mkRaw "function() require('conform').format() end";
+            options = {
+              silent = true;
+            };
+          }
           {
             mode = [
               "n"
