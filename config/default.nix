@@ -288,7 +288,7 @@
           ruff.enable = true;
           texlab = {
             enable = true;
-            config.texlab = {
+            config.settings.texlab = {
               build = {
                 args = [
                   "-pdf"
