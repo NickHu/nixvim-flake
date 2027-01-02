@@ -303,7 +303,7 @@
                 onOpenAndSave = true;
                 onEdit = true;
               };
-              latexindent.modifyLineBreaks = true;
+              latexFormatter = "none";
             };
           };
         };
@@ -783,6 +783,16 @@
               ocaml = [
                 "ocp-indent"
                 "ocamlformat"
+              ];
+              plaintex = [ "badness" ];
+              tex = [ "badness" ];
+            };
+            formatters.badness = {
+              command = lib.getExe pkgs.badness;
+              args = [
+                "format"
+                "--stdin-filepath"
+                "$FILENAME"
               ];
             };
             default_format_opts.lsp_format = "fallback";
